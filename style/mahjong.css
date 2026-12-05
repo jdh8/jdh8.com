@@ -1,0 +1,53 @@
+.mj-hand {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1px;
+	vertical-align: -0.3em;
+	margin: 0 0.1em;
+	text-emphasis: none;
+}
+
+.mj-tile {
+	height: 1.55em;
+	width: auto;
+	aspect-ratio: 19 / 26;
+	max-width: none;
+	display: block;
+}
+
+.mj-gap {
+	width: 0.25em;
+	display: inline-block;
+}
+
+td .mj-hand {
+	margin: 0;
+	vertical-align: middle;
+	flex-wrap: nowrap;
+}
+
+td .mj-tile {
+	height: 1.38em;
+}
+
+table.mj-table {
+	table-layout: auto;
+	font-size: 0.9em;
+}
+
+table.mj-table th,
+table.mj-table td {
+	padding: 0.4em 0.45em;
+}
+
+table.mj-table th:nth-child(n+4),
+table.mj-table td:nth-child(n+4) {
+	white-space: nowrap;
+}
+
+@media (max-width: 44.375em) {
+	td .mj-hand {
+		flex-wrap: wrap;
+	}
+}

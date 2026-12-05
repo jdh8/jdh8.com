@@ -1,0 +1,63 @@
+{%- assign raw = include.tiles | strip -%}
+{%- assign chars = raw | split: "" -%}
+{%- assign buf = "" -%}
+{%- assign count = 0 -%}
+<span class="mj-hand">{%- for ch in chars -%}
+	{%- if ch == " " -%}
+		{%- if count > 0 -%}<span class="mj-gap"></span>{%- endif -%}
+	{%- elsif ch == "m" or ch == "p" or ch == "s" or ch == "z" -%}
+		{%- assign items = buf | split: "" -%}
+		{%- for item in items -%}
+			{%- assign code = item | append: ch -%}
+			{%- case code -%}
+				{%- when "0m" -%}{%- assign alt = "赤五萬" -%}
+				{%- when "1m" -%}{%- assign alt = "一萬" -%}
+				{%- when "2m" -%}{%- assign alt = "二萬" -%}
+				{%- when "3m" -%}{%- assign alt = "三萬" -%}
+				{%- when "4m" -%}{%- assign alt = "四萬" -%}
+				{%- when "5m" -%}{%- assign alt = "五萬" -%}
+				{%- when "6m" -%}{%- assign alt = "六萬" -%}
+				{%- when "7m" -%}{%- assign alt = "七萬" -%}
+				{%- when "8m" -%}{%- assign alt = "八萬" -%}
+				{%- when "9m" -%}{%- assign alt = "九萬" -%}
+				{%- when "wm" -%}{%- assign alt = "萬能萬" -%}
+				{%- when "0p" -%}{%- assign alt = "赤五筒" -%}
+				{%- when "1p" -%}{%- assign alt = "一筒" -%}
+				{%- when "2p" -%}{%- assign alt = "二筒" -%}
+				{%- when "3p" -%}{%- assign alt = "三筒" -%}
+				{%- when "4p" -%}{%- assign alt = "四筒" -%}
+				{%- when "5p" -%}{%- assign alt = "五筒" -%}
+				{%- when "6p" -%}{%- assign alt = "六筒" -%}
+				{%- when "7p" -%}{%- assign alt = "七筒" -%}
+				{%- when "8p" -%}{%- assign alt = "八筒" -%}
+				{%- when "9p" -%}{%- assign alt = "九筒" -%}
+				{%- when "wp" -%}{%- assign alt = "萬能筒" -%}
+				{%- when "0s" -%}{%- assign alt = "赤五索" -%}
+				{%- when "1s" -%}{%- assign alt = "一索" -%}
+				{%- when "2s" -%}{%- assign alt = "二索" -%}
+				{%- when "3s" -%}{%- assign alt = "三索" -%}
+				{%- when "4s" -%}{%- assign alt = "四索" -%}
+				{%- when "5s" -%}{%- assign alt = "五索" -%}
+				{%- when "6s" -%}{%- assign alt = "六索" -%}
+				{%- when "7s" -%}{%- assign alt = "七索" -%}
+				{%- when "8s" -%}{%- assign alt = "八索" -%}
+				{%- when "9s" -%}{%- assign alt = "九索" -%}
+				{%- when "ws" -%}{%- assign alt = "萬能索" -%}
+				{%- when "1z" -%}{%- assign alt = "東" -%}
+				{%- when "2z" -%}{%- assign alt = "南" -%}
+				{%- when "3z" -%}{%- assign alt = "西" -%}
+				{%- when "4z" -%}{%- assign alt = "北" -%}
+				{%- when "5z" -%}{%- assign alt = "白" -%}
+				{%- when "6z" -%}{%- assign alt = "發" -%}
+				{%- when "7z" -%}{%- assign alt = "中" -%}
+				{%- when "wz" -%}{%- assign alt = "萬能字" -%}
+				{%- else -%}{%- assign alt = code -%}
+			{%- endcase -%}
+			<img class="mj-tile" src="{{ site.baseurl }}/assets/mahjong/{{ code }}.svg" alt="{{ alt }}" title="{{ alt }}" width="19" height="26">
+			{%- assign count = count | plus: 1 -%}
+		{%- endfor -%}
+		{%- assign buf = "" -%}
+	{%- else -%}
+		{%- assign buf = buf | append: ch -%}
+	{%- endif -%}
+{%- endfor -%}</span>{%- comment -%}{%- endcomment -%}
