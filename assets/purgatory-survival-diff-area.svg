@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 622" width="760" height="622" role="img" aria-labelledby="title desc">
+  <title id="title">差集面積對決：國士十三面與三種代表牌型</title>
+  <desc id="desc">以矩形面積表示榮和效率（寬度為聽牌種數，高度為役滿倍數），灰斜線表示雙方重疊的聽牌交集。國士十三面面對字一色大四喜以 12 比 0 完勝，面對大三元數牌以 22 比 21 反超，僅面對數牌大四喜以 22 比 28 落敗。</desc>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#eef0f3"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b9c2cc" stroke-width="2.2"/>
+    </pattern>
+    <style>
+      svg {
+        font-family: "Noto Sans CJK TC", "Source Han Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        color: #1a1a1a;
+      }
+      .title { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .subtitle { font-size: 12px; fill: #555; }
+      .legend { font-size: 12px; fill: #333; }
+      .zone-name { font-size: 12px; font-weight: 700; fill: #333; text-anchor: middle; }
+      .zone-count { font-size: 11px; fill: #666; text-anchor: middle; }
+      .panel-title { font-size: 13.5px; font-weight: 700; fill: #1a1a1a; }
+      .panel-note { font-size: 11.5px; fill: #666; }
+      .axis-label { font-size: 11px; fill: #666; text-anchor: end; }
+      .bar-val { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .bar-val-sm { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .cut-val { font-size: 12px; font-weight: 700; fill: #4a5460; text-anchor: middle; paint-order: stroke; stroke: #eef0f3; stroke-width: 4px; stroke-linejoin: round; }
+      .cut-sub { font-size: 11px; fill: #5d6773; text-anchor: middle; paint-order: stroke; stroke: #eef0f3; stroke-width: 3.5px; stroke-linejoin: round; }
+      .score { font-size: 23px; font-weight: 800; text-anchor: middle; }
+      .score-sep { font-size: 20px; font-weight: 700; fill: #888; text-anchor: middle; }
+      .calc { font-size: 11.5px; fill: #555; text-anchor: middle; }
+      .badge-text { font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .guide { stroke: #e3e6ea; stroke-width: 1; stroke-dasharray: 3 3; }
+      .grid-h { stroke: rgba(255,255,255,0.28); stroke-width: 1; }
+      .grid-h-gray { stroke: rgba(120,130,145,0.22); stroke-width: 1; }
+      .baseline { stroke: #444; stroke-width: 1.4; }
+      .divider { stroke: #e2e5e9; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="622" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="20" y="28" class="title">差集面積對決：國士十三面 vs 三種代表牌型</text>
+  <text x="20" y="48" class="subtitle">寬度 ＝ 聽牌種數，高度 ＝ 役滿倍數，著色面積 ＝ 榮和效率；灰斜線為重疊交集（雙方自摸、不放槍）</text>
+
+  <!-- Legend -->
+  <g transform="translate(20, 62)">
+    <rect x="0" y="0" width="13" height="13" rx="2" fill="#d96b27"/>
+    <text x="19" y="11" class="legend">對手有效榮和</text>
+
+    <rect x="118" y="0" width="13" height="13" rx="2" fill="#007acc"/>
+    <text x="137" y="11" class="legend">國士有效榮和</text>
+
+    <rect x="236" y="0" width="13" height="13" rx="2" fill="url(#hatch)" stroke="#9aa4ae" stroke-width="1"/>
+    <text x="255" y="11" class="legend">交集作廢（重疊聽牌）</text>
+  </g>
+
+  <!-- Shared 20-tile-type X-axis header (x0=44, unit=24px -> width=480px) -->
+  <!-- Zones: 2-8p [44..212] (7), 19p [212..260] (2), 1-7z [260..428] (7), 19m19s [428..524] (4) -->
+  <g transform="translate(0, 88)">
+    <rect x="44" y="0" width="480" height="34" rx="3" fill="#f7f8fa" stroke="#d5d9df" stroke-width="1"/>
+    <line x1="212" y1="0" x2="212" y2="34" stroke="#d5d9df" stroke-width="1"/>
+    <line x1="260" y1="0" x2="260" y2="34" stroke="#d5d9df" stroke-width="1"/>
+    <line x1="428" y1="0" x2="428" y2="34" stroke="#d5d9df" stroke-width="1"/>
+
+    <text x="128" y="15" class="zone-name">2–8筒</text>
+    <text x="128" y="28" class="zone-count">7 種</text>
+
+    <text x="236" y="15" class="zone-name">19筒</text>
+    <text x="236" y="28" class="zone-count">2 種</text>
+
+    <text x="344" y="15" class="zone-name">字牌（東南西北白發中）</text>
+    <text x="344" y="28" class="zone-count">7 種</text>
+
+    <text x="476" y="15" class="zone-name">19萬・19索</text>
+    <text x="476" y="28" class="zone-count">4 種</text>
+
+    <text x="644" y="22" class="zone-name">榮和效率對比</text>
+  </g>
+
+  <!-- Continuous vertical zone guides across all 3 panels -->
+  <line x1="44"  y1="122" x2="44"  y2="604" class="guide"/>
+  <line x1="212" y1="122" x2="212" y2="604" class="guide"/>
+  <line x1="260" y1="122" x2="260" y2="604" class="guide"/>
+  <line x1="428" y1="122" x2="428" y2="604" class="guide"/>
+  <line x1="524" y1="122" x2="524" y2="604" class="guide"/>
+
+  <!-- ==================== PANEL 1: 字一色大四喜 (5x) vs 國士 (2x) ==================== -->
+  <g id="panel-1">
+    <text x="44" y="146" class="panel-title">① 字一色大四喜（基礎 35）vs 國士十三面（基礎 26）</text>
+    <text x="394" y="146" class="panel-note">※ 大三元字一色 (4×) 同理，0 : 12</text>
+
+    <!-- Baseline y = 248; Top 5x = 90px (158..248); Bottom 2x = 36px (248..284) -->
+    <!-- Y-axis ticks -->
+    <text x="38" y="164" class="axis-label">5×</text>
+    <text x="38" y="252" class="axis-label">0</text>
+    <text x="38" y="282" class="axis-label">2×</text>
+
+    <!-- Top bar: 字一色大四喜 [260..428], ALL hatched gray -->
+    <rect x="260" y="158" width="168" height="90" fill="url(#hatch)" stroke="#9aa4ae" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="260" y1="176" x2="428" y2="176" class="grid-h-gray"/>
+    <line x1="260" y1="194" x2="428" y2="194" class="grid-h-gray"/>
+    <line x1="260" y1="212" x2="428" y2="212" class="grid-h-gray"/>
+    <line x1="260" y1="230" x2="428" y2="230" class="grid-h-gray"/>
+    <text x="344" y="199" class="cut-val">交集作廢（7×5 = −35）</text>
+    <text x="344" y="216" class="cut-sub">字牌全被國士包住，可榮 0</text>
+
+    <!-- Bottom bar: 國士 [212..260] blue (+4), [260..428] hatched (-14), [428..524] blue (+8) -->
+    <rect x="212" y="248" width="48" height="36" fill="#007acc"/>
+    <line x1="212" y1="266" x2="260" y2="266" class="grid-h"/>
+    <text x="236" y="271" class="bar-val-sm">4</text>
+
+    <rect x="260" y="248" width="168" height="36" fill="url(#hatch)" stroke="#9aa4ae" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="260" y1="266" x2="428" y2="266" class="grid-h-gray"/>
+    <text x="344" y="271" class="cut-val">交集 −14</text>
+
+    <rect x="428" y="248" width="96" height="36" fill="#007acc"/>
+    <line x1="428" y1="266" x2="524" y2="266" class="grid-h"/>
+    <text x="476" y="271" class="bar-val">4×2 = 8</text>
+
+    <!-- Baseline -->
+    <line x1="44" y1="248" x2="524" y2="248" class="baseline"/>
+
+    <!-- Right summary -->
+    <g transform="translate(644, 214)">
+      <text x="0" y="-12" class="score"><tspan fill="#8c96a2">0</tspan><tspan class="score-sep">&#160;:&#160;</tspan><tspan fill="#007acc">12</tspan></text>
+      <text x="0" y="10" class="calc">對手 35 − 35 = 0</text>
+      <text x="0" y="26" class="calc">國士 26 − 14 = 12（4 + 8）</text>
+      <rect x="-56" y="36" width="112" height="24" rx="12" fill="#e6f3fb"/>
+      <text x="0" y="52" class="badge-text" fill="#0066ad">國士完勝 (+12)</text>
+    </g>
+  </g>
+
+  <line x1="20" y1="304" x2="740" y2="304" class="divider"/>
+
+  <!-- ==================== PANEL 2: 大三元數牌 (3x) vs 國士 (2x) ==================== -->
+  <g id="panel-2">
+    <text x="44" y="328" class="panel-title">② 大三元數牌（基礎 27）vs 國士十三面（基礎 26）</text>
+    <text x="394" y="328" class="panel-note">以筒子為例；索子同理</text>
+
+    <!-- Baseline y = 396; Top 3x = 54px (342..396); Bottom 2x = 36px (396..432) -->
+    <!-- Y-axis ticks -->
+    <text x="38" y="348" class="axis-label">3×</text>
+    <text x="38" y="400" class="axis-label">0</text>
+    <text x="38" y="430" class="axis-label">2×</text>
+
+    <!-- Top bar: 大三元數牌 [44..212] orange (21), [212..260] hatched (-6) -->
+    <rect x="44" y="342" width="168" height="54" fill="#d96b27"/>
+    <line x1="44" y1="360" x2="212" y2="360" class="grid-h"/>
+    <line x1="44" y1="378" x2="212" y2="378" class="grid-h"/>
+    <text x="128" y="374" class="bar-val">7×3 = 21</text>
+
+    <rect x="212" y="342" width="48" height="54" fill="url(#hatch)" stroke="#9aa4ae" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="212" y1="360" x2="260" y2="360" class="grid-h-gray"/>
+    <line x1="212" y1="378" x2="260" y2="378" class="grid-h-gray"/>
+    <text x="236" y="374" class="cut-val">−6</text>
+
+    <!-- Bottom bar: 國士 [212..260] hatched (-4), [260..524] blue (22) -->
+    <rect x="212" y="396" width="48" height="36" fill="url(#hatch)" stroke="#9aa4ae" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="212" y1="414" x2="260" y2="414" class="grid-h-gray"/>
+    <text x="236" y="419" class="cut-val">−4</text>
+
+    <rect x="260" y="396" width="264" height="36" fill="#007acc"/>
+    <line x1="260" y1="414" x2="524" y2="414" class="grid-h"/>
+    <text x="392" y="419" class="bar-val">11×2 = 22</text>
+
+    <!-- Baseline -->
+    <line x1="44" y1="396" x2="524" y2="396" class="baseline"/>
+
+    <!-- Right summary -->
+    <g transform="translate(644, 378)">
+      <text x="0" y="-12" class="score"><tspan fill="#d96b27">21</tspan><tspan class="score-sep">&#160;:&#160;</tspan><tspan fill="#007acc">22</tspan></text>
+      <text x="0" y="10" class="calc">對手 27 − 6 = 21</text>
+      <text x="0" y="26" class="calc">國士 26 − 4 = 22</text>
+      <rect x="-56" y="36" width="112" height="24" rx="12" fill="#e6f3fb"/>
+      <text x="0" y="52" class="badge-text" fill="#0066ad">國士反超 (+1)</text>
+    </g>
+  </g>
+
+  <line x1="20" y1="456" x2="740" y2="456" class="divider"/>
+
+  <!-- ==================== PANEL 3: 數牌大四喜 (4x) vs 國士 (2x) ==================== -->
+  <g id="panel-3">
+    <text x="44" y="480" class="panel-title">③ 數牌大四喜（基礎 36）vs 國士十三面（基礎 26）</text>
+    <text x="394" y="480" class="panel-note">唯一正面壓制國士的 T0 牌型</text>
+
+    <!-- Baseline y = 566; Top 4x = 72px (494..566); Bottom 2x = 36px (566..602) -->
+    <!-- Y-axis ticks -->
+    <text x="38" y="500" class="axis-label">4×</text>
+    <text x="38" y="570" class="axis-label">0</text>
+    <text x="38" y="600" class="axis-label">2×</text>
+
+    <!-- Top bar: 數牌大四喜 [44..212] orange (28), [212..260] hatched (-8) -->
+    <rect x="44" y="494" width="168" height="72" fill="#d96b27"/>
+    <line x1="44" y1="512" x2="212" y2="512" class="grid-h"/>
+    <line x1="44" y1="530" x2="212" y2="530" class="grid-h"/>
+    <line x1="44" y1="548" x2="212" y2="548" class="grid-h"/>
+    <text x="128" y="535" class="bar-val">7×4 = 28</text>
+
+    <rect x="212" y="494" width="48" height="72" fill="url(#hatch)" stroke="#9aa4ae" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="212" y1="512" x2="260" y2="512" class="grid-h-gray"/>
+    <line x1="212" y1="530" x2="260" y2="530" class="grid-h-gray"/>
+    <line x1="212" y1="548" x2="260" y2="548" class="grid-h-gray"/>
+    <text x="236" y="535" class="cut-val">−8</text>
+
+    <!-- Bottom bar: 國士 [212..260] hatched (-4), [260..524] blue (22) -->
+    <rect x="212" y="566" width="48" height="36" fill="url(#hatch)" stroke="#9aa4ae" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="212" y1="584" x2="260" y2="584" class="grid-h-gray"/>
+    <text x="236" y="589" class="cut-val">−4</text>
+
+    <rect x="260" y="566" width="264" height="36" fill="#007acc"/>
+    <line x1="260" y1="584" x2="524" y2="584" class="grid-h"/>
+    <text x="392" y="589" class="bar-val">11×2 = 22</text>
+
+    <!-- Baseline -->
+    <line x1="44" y1="566" x2="524" y2="566" class="baseline"/>
+
+    <!-- Right summary -->
+    <g transform="translate(644, 540)">
+      <text x="0" y="-12" class="score"><tspan fill="#d96b27">28</tspan><tspan class="score-sep">&#160;:&#160;</tspan><tspan fill="#007acc">22</tspan></text>
+      <text x="0" y="10" class="calc">對手 36 − 8 = 28</text>
+      <text x="0" y="26" class="calc">國士 26 − 4 = 22</text>
+      <rect x="-64" y="36" width="128" height="24" rx="12" fill="#fdf0e6"/>
+      <text x="0" y="52" class="badge-text" fill="#b84e14">數牌大四喜勝 (+6)</text>
+    </g>
+  </g>
+</svg>

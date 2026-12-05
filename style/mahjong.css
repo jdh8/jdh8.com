@@ -51,3 +51,63 @@ table.mj-table td:nth-child(n+4) {
 		flex-wrap: wrap;
 	}
 }
+
+.mj-scroll {
+	overflow-x: auto;
+	margin: 0 0 1.75em;
+}
+
+.mj-scroll > table {
+	margin-bottom: 0;
+}
+
+table.mj-matrix {
+	table-layout: auto;
+	font-size: 0.875em;
+	text-align: center;
+}
+
+table.mj-matrix th,
+table.mj-matrix td {
+	padding: 0.4em 0.45em;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+table.mj-matrix thead th {
+	text-align: center;
+	background-color: #f7f8fa;
+	line-height: 1.35;
+}
+
+table.mj-matrix tbody th {
+	text-align: start;
+	background-color: #f7f8fa;
+}
+
+table.mj-matrix td {
+	font-variant-numeric: tabular-nums;
+}
+
+table.mj-matrix td.mj-win {
+	background-color: #eaf6ee;
+	color: #1b6b3a;
+	font-weight: 700;
+}
+
+table.mj-matrix td.mj-loss {
+	background-color: #fdf0ee;
+	color: #9e3226;
+}
+
+table.mj-matrix td.mj-self {
+	background-color: #f4f4f4;
+	color: #888;
+}
+
+table.mj-matrix .mj-sub {
+	display: block;
+	font-size: 0.82em;
+	font-weight: 400;
+	line-height: 1.25;
+}
