@@ -86,7 +86,7 @@ tags: 日本麻將 麻雀一番街 煉獄逃殺 數學
 | **數牌大四喜** | {% include mj.liquid tiles="111222333444z wp" %}<br>（或 {% include mj.liquid tiles="ws" %}） | 大四喜(2) ＋ 四暗刻單騎(2) = **4 倍** | 128,000 | 9 | **36** |
 | **字一色大四喜** | {% include mj.liquid tiles="111222333444z wz" %} | 大四喜(2) ＋ 四暗刻單騎(2) ＋ 字一色(1) = **5 倍** | 160,000 | 7 | **35** |
 | 大三元字一色 | {% include mj.liquid tiles="555666777111z wz" %}<br>（風刻任選） | 大三元(1) ＋ 四暗刻單騎(2) ＋ 字一色(1) = **4 倍** | 128,000 | 7 | 28 |
-| 大三元數牌 | {% include mj.liquid tiles="555666777111z wp" %}<br>（風刻任選、或 {% include mj.liquid tiles="ws" %}） | 大三元(1) ＋ 四暗刻單騎(2) = **3 倍** | 96,000 | 9 | 27 |
+| 大三元數牌 | {% include mj.liquid tiles="555666777z111m wp" %}<br>（第 4 暗刻任選、不限字牌；{% include mj.liquid tiles="wp" %} 也可以換成 {% include mj.liquid tiles="ws" %}） | 大三元(1) ＋ 四暗刻單騎(2) = **3 倍** | 96,000 | 9 | 27 |
 | **國士十三面** | {% include mj.liquid tiles="19m19p19s1234567z" %}<br>（可換 1 張萬能牌） | 國士無雙十三面 = **2 倍** | 64,000 | 13 | **26** |
 | 純索子綠一色 | {% include mj.liquid tiles="222333444666s ws" %}<br>（{% include mj.liquid tiles="23468s" %} 任選 4 刻） | 5 種綠索 3 倍、4 種紅索 2 倍 | 96,000 /<br>64,000 | 9 | 23 |
 | 純正九蓮／一般四暗刻單騎 | {% include mj.liquid tiles="1112345678999p" %}<br>（或 4 暗刻 ＋ {% include mj.liquid tiles="wp" %}/{% include mj.liquid tiles="ws" %}） | 2 倍 | 64,000 | 9 | 18 |
