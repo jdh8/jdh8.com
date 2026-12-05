@@ -111,3 +111,12 @@ table.mj-matrix .mj-sub {
 	font-weight: 400;
 	line-height: 1.25;
 }
+
+.mj-note {
+	color: #686868;
+	margin-top: -1em;
+}
+
+.mj-note > small {
+	font-size: 0.875em;
+}
