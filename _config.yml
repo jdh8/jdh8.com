@@ -11,7 +11,7 @@ jekyll-archives:
     category: category
 
 title: 梅花雀莊
-description: 何震邦的個人網站，通常寫電腦和橋牌相關的文章，未來可能會寫關於日本麻將的東西
+description: 何震邦的個人網站，通常寫電腦和橋牌相關的文章，偶爾寫些關於日本麻將的東西
 paginate: 10
 paginate_path: /page/:num/
 permalink: /:title/
