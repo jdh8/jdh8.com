@@ -120,3 +120,7 @@ table.mj-matrix .mj-sub {
 .mj-note > small {
 	font-size: 0.875em;
 }
+
+.mj-aka {
+	color: #b22;
+}
