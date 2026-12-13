@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 554" width="760" height="554" role="img" aria-labelledby="title desc">
+  <title id="title">為什麼兩組異筋暗刻可以分開算？（mod 3 筋拆解）</title>
+  <desc id="desc">以 2345678 444 666 為例，說明和不同筋的牌會由 mod 3 同餘唯一鎖定雀頭所在的筋，兩組異筋暗刻各自拆出 2 張當雀頭、餘 1 張併入七連順組成五連順，彼此獨立相加成 3 + 3 + 3 = 9 面；下方對照 777 併入後僅剩兩面搭子 78 而缺 3。</desc>
+  <defs>
+    <style>
+      svg {
+        font-family: "Noto Sans CJK TC", "Source Han Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        color: #1a1a1a;
+      }
+      .title { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .subtitle { font-size: 12px; fill: #555; }
+      .box-label { font-size: 12px; font-weight: 700; fill: #333; }
+      .grp-hdr { font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+      .tile-txt { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .plus { font-size: 15px; font-weight: 700; fill: #888; text-anchor: middle; }
+      .branch-title { font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .branch-sub { font-size: 10.5px; text-anchor: middle; }
+      .part-lbl { font-size: 10.5px; fill: #555; text-anchor: middle; }
+      .part-lbl-em { font-size: 10.5px; font-weight: 700; text-anchor: middle; }
+      .wait-txt { font-size: 12px; font-weight: 700; fill: #333; text-anchor: middle; }
+      .pill-txt { font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .sum-txt { font-size: 13px; font-weight: 700; fill: #1b6b3a; text-anchor: middle; }
+      .note-txt { font-size: 11px; fill: #666; }
+      .muted { opacity: 0.48; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="554" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="20" y="28" class="title">為什麼兩組異筋暗刻可以分開算？（mod 3 筋拆解）</text>
+  <text x="20" y="48" class="subtitle">以 2345678 444 666 為例：和哪一條筋會唯一鎖定雀頭所在的筋，三條筋聽牌互不干擾、直接相加</text>
+
+  <!-- ==================== TOP HAND BAR (y=62..124) ==================== -->
+  <rect x="20" y="62" width="720" height="62" rx="6" fill="#f7f8fa" stroke="#d5d9df" stroke-width="1"/>
+  <text x="34" y="98" class="box-label">13 張手牌</text>
+
+  <!-- 258 suji: 2345678 (x=112..292, 7 tiles * 24 + 6*2 = 180) -->
+  <text x="202" y="79" class="grp-hdr" fill="#0066ad">258 筋七連順（7 張）</text>
+  <g transform="translate(112, 86)">
+    <rect x="0"   y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="12"  y="19" class="tile-txt">2</text>
+    <rect x="26"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38"  y="19" class="tile-txt">3</text>
+    <rect x="52"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64"  y="19" class="tile-txt">4</text>
+    <rect x="78"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="90"  y="19" class="tile-txt">5</text>
+    <rect x="104" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="116" y="19" class="tile-txt">6</text>
+    <rect x="130" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="142" y="19" class="tile-txt">7</text>
+    <rect x="156" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="168" y="19" class="tile-txt">8</text>
+  </g>
+
+  <text x="308" y="105" class="plus">+</text>
+
+  <!-- 147 suji: 444 (x=324..400, 3 tiles = 76) -->
+  <text x="362" y="79" class="grp-hdr" fill="#b84e14">147 筋暗刻</text>
+  <g transform="translate(324, 86)">
+    <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="12" y="19" class="tile-txt">4</text>
+    <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="38" y="19" class="tile-txt">4</text>
+    <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="64" y="19" class="tile-txt">4</text>
+  </g>
+
+  <text x="416" y="105" class="plus">+</text>
+
+  <!-- 369 suji: 666 (x=432..508, 3 tiles = 76) -->
+  <text x="470" y="79" class="grp-hdr" fill="#0f6b5e">369 筋暗刻</text>
+  <g transform="translate(432, 86)">
+    <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="12" y="19" class="tile-txt">6</text>
+    <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="38" y="19" class="tile-txt">6</text>
+    <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="64" y="19" class="tile-txt">6</text>
+  </g>
+
+  <!-- Right legend hint inside top bar -->
+  <line x1="532" y1="74" x2="532" y2="112" stroke="#d5d9df" stroke-width="1"/>
+  <text x="548" y="90" class="note-txt" fill="#444">三組各自落在不同筋</text>
+  <text x="548" y="107" class="note-txt" fill="#444">以下依和牌張所在的筋分開看 →</text>
+
+  <!-- ==================== BRANCH 1: 和 258 筋 (y=138..218) ==================== -->
+  <g id="branch-1" transform="translate(0, 138)">
+    <rect x="20" y="0" width="720" height="80" rx="6" fill="#ffffff" stroke="#d5d9df" stroke-width="1"/>
+    <!-- Left tag -->
+    <path d="M 26,0.5 H 135 V 79.5 H 26 A 5.5,5.5 0 0 1 20.5,74 V 6 A 5.5,5.5 0 0 1 26,0.5 Z" fill="#edf5fc"/>
+    <line x1="135" y1="0" x2="135" y2="80" stroke="#c8dcf0" stroke-width="1"/>
+    <text x="77" y="34" class="branch-title" fill="#005a99">和 258 筋</text>
+    <text x="77" y="52" class="branch-sub" fill="#3a6d96">雀頭在本筋</text>
+    <text x="77" y="66" class="branch-sub" fill="#3a6d96">兩暗刻不動</text>
+
+    <!-- Highlighted 7-run: 2345678 -->
+    <rect x="150" y="10" width="194" height="44" rx="5" fill="#f3f9fe" stroke="#007acc" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+    <g transform="translate(157, 18)">
+      <rect x="0"   y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="12"  y="19" class="tile-txt">2</text>
+      <rect x="26"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38"  y="19" class="tile-txt">3</text>
+      <rect x="52"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64"  y="19" class="tile-txt">4</text>
+      <rect x="78"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="90"  y="19" class="tile-txt">5</text>
+      <rect x="104" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="116" y="19" class="tile-txt">6</text>
+      <rect x="130" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="142" y="19" class="tile-txt">7</text>
+      <rect x="156" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="168" y="19" class="tile-txt">8</text>
+    </g>
+    <text x="247" y="69" class="part-lbl-em" fill="#0066ad">七連順自和（單獨即聽 258）</text>
+
+    <!-- Untouched 444 -->
+    <g transform="translate(370, 18)" class="muted">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="12" y="19" class="tile-txt">4</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="38" y="19" class="tile-txt">4</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="64" y="19" class="tile-txt">4</text>
+    </g>
+    <text x="408" y="69" class="part-lbl">暗刻不動</text>
+
+    <!-- Untouched 666 -->
+    <g transform="translate(466, 18)" class="muted">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="12" y="19" class="tile-txt">6</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="38" y="19" class="tile-txt">6</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="64" y="19" class="tile-txt">6</text>
+    </g>
+    <text x="504" y="69" class="part-lbl">暗刻不動</text>
+
+    <!-- Right result -->
+    <line x1="590" y1="12" x2="590" y2="68" stroke="#e6e9ed" stroke-width="1"/>
+    <text x="664" y="31" class="wait-txt">聽 2・5・8</text>
+    <rect x="626" y="42" width="76" height="24" rx="12" fill="#e6f3fb"/>
+    <text x="664" y="58" class="pill-txt" fill="#0066ad">+3 面</text>
+  </g>
+
+  <!-- ==================== BRANCH 2: 和 369 筋 (y=228..308) ==================== -->
+  <g id="branch-2" transform="translate(0, 228)">
+    <rect x="20" y="0" width="720" height="80" rx="6" fill="#ffffff" stroke="#d5d9df" stroke-width="1"/>
+    <!-- Left tag -->
+    <path d="M 26,0.5 H 135 V 79.5 H 26 A 5.5,5.5 0 0 1 20.5,74 V 6 A 5.5,5.5 0 0 1 26,0.5 Z" fill="#fdf2ea"/>
+    <line x1="135" y1="0" x2="135" y2="80" stroke="#efd1bc" stroke-width="1"/>
+    <text x="77" y="34" class="branch-title" fill="#b84e14">和 369 筋</text>
+    <text x="77" y="52" class="branch-sub" fill="#9c552c">雀頭鎖在 147 筋</text>
+    <text x="77" y="66" class="branch-sub" fill="#9c552c">拆 444 展開</text>
+
+    <!-- Pair 44 -->
+    <g transform="translate(154, 18)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="12" y="19" class="tile-txt">4</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="38" y="19" class="tile-txt">4</text>
+    </g>
+    <text x="179" y="69" class="part-lbl">拆出雀頭</text>
+
+    <!-- Meld 234 -->
+    <g transform="translate(222, 18)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="12" y="19" class="tile-txt">2</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38" y="19" class="tile-txt">3</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64" y="19" class="tile-txt">4</text>
+    </g>
+    <text x="260" y="69" class="part-lbl">順子</text>
+
+    <!-- Highlighted 5-run: [4]5678 (orange 4 + blue 5678) -->
+    <rect x="314" y="10" width="142" height="44" rx="5" fill="#fef7f2" stroke="#d96b27" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+    <g transform="translate(321, 18)">
+      <rect x="0"   y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="12"  y="19" class="tile-txt">4</text>
+      <rect x="26"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38"  y="19" class="tile-txt">5</text>
+      <rect x="52"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64"  y="19" class="tile-txt">6</text>
+      <rect x="78"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="90"  y="19" class="tile-txt">7</text>
+      <rect x="104" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="116" y="19" class="tile-txt">8</text>
+    </g>
+    <text x="385" y="69" class="part-lbl-em" fill="#b84e14">餘 4 併入成五連順</text>
+
+    <!-- Untouched 666 -->
+    <g transform="translate(476, 18)" class="muted">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="12" y="19" class="tile-txt">6</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="38" y="19" class="tile-txt">6</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="64" y="19" class="tile-txt">6</text>
+    </g>
+    <text x="514" y="69" class="part-lbl">暗刻不動</text>
+
+    <!-- Right result -->
+    <line x1="590" y1="12" x2="590" y2="68" stroke="#e6e9ed" stroke-width="1"/>
+    <text x="664" y="31" class="wait-txt">聽 3・6・9</text>
+    <rect x="626" y="42" width="76" height="24" rx="12" fill="#fdf0e6"/>
+    <text x="664" y="58" class="pill-txt" fill="#b84e14">+3 面</text>
+  </g>
+
+  <!-- ==================== BRANCH 3: 和 147 筋 (y=318..398) ==================== -->
+  <g id="branch-3" transform="translate(0, 318)">
+    <rect x="20" y="0" width="720" height="80" rx="6" fill="#ffffff" stroke="#d5d9df" stroke-width="1"/>
+    <!-- Left tag -->
+    <path d="M 26,0.5 H 135 V 79.5 H 26 A 5.5,5.5 0 0 1 20.5,74 V 6 A 5.5,5.5 0 0 1 26,0.5 Z" fill="#eaf6f4"/>
+    <line x1="135" y1="0" x2="135" y2="80" stroke="#bee0da" stroke-width="1"/>
+    <text x="77" y="34" class="branch-title" fill="#0f6b5e">和 147 筋</text>
+    <text x="77" y="52" class="branch-sub" fill="#2b6e64">雀頭鎖在 369 筋</text>
+    <text x="77" y="66" class="branch-sub" fill="#2b6e64">拆 666 展開</text>
+
+    <!-- Pair 66 -->
+    <g transform="translate(154, 18)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="12" y="19" class="tile-txt">6</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="38" y="19" class="tile-txt">6</text>
+    </g>
+    <text x="179" y="69" class="part-lbl">拆出雀頭</text>
+
+    <!-- Highlighted 5-run: 2345[6] (blue 2345 + teal 6) -->
+    <rect x="220" y="10" width="142" height="44" rx="5" fill="#f1faf8" stroke="#138474" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+    <g transform="translate(227, 18)">
+      <rect x="0"   y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="12"  y="19" class="tile-txt">2</text>
+      <rect x="26"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38"  y="19" class="tile-txt">3</text>
+      <rect x="52"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64"  y="19" class="tile-txt">4</text>
+      <rect x="78"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="90"  y="19" class="tile-txt">5</text>
+      <rect x="104" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="116" y="19" class="tile-txt">6</text>
+    </g>
+    <text x="291" y="69" class="part-lbl-em" fill="#0f6b5e">餘 6 併入成五連順</text>
+
+    <!-- Meld 678 -->
+    <g transform="translate(380, 18)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="12" y="19" class="tile-txt">6</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38" y="19" class="tile-txt">7</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64" y="19" class="tile-txt">8</text>
+    </g>
+    <text x="418" y="69" class="part-lbl">順子</text>
+
+    <!-- Untouched 444 -->
+    <g transform="translate(476, 18)" class="muted">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="12" y="19" class="tile-txt">4</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="38" y="19" class="tile-txt">4</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="64" y="19" class="tile-txt">4</text>
+    </g>
+    <text x="514" y="69" class="part-lbl">暗刻不動</text>
+
+    <!-- Right result -->
+    <line x1="590" y1="12" x2="590" y2="68" stroke="#e6e9ed" stroke-width="1"/>
+    <text x="664" y="31" class="wait-txt">聽 1・4・7</text>
+    <rect x="626" y="42" width="76" height="24" rx="12" fill="#e6f5f2"/>
+    <text x="664" y="58" class="pill-txt" fill="#0f6b5e">+3 面</text>
+  </g>
+
+  <!-- ==================== SUMMARY STRIP (y=410..442) ==================== -->
+  <rect x="20" y="410" width="720" height="32" rx="6" fill="#eaf6ee" stroke="#b5dfc3" stroke-width="1"/>
+  <text x="380" y="430.5" class="sum-txt">總聽牌 ＝ 3（258 本筋）＋ 3（444 展開 369 筋）＋ 3（666 展開 147 筋）＝ 9 面</text>
+
+  <!-- ==================== CONTRAST BOX: 777 (y=458..540) ==================== -->
+  <g id="contrast" transform="translate(0, 458)">
+    <rect x="20" y="0" width="720" height="82" rx="6" fill="#fdf8f7" stroke="#e8c3be" stroke-width="1"/>
+    <path d="M 26,0.5 H 135 V 81.5 H 26 A 5.5,5.5 0 0 1 20.5,76 V 6 A 5.5,5.5 0 0 1 26,0.5 Z" fill="#fbece9"/>
+    <line x1="135" y1="0" x2="135" y2="82" stroke="#e8c3be" stroke-width="1"/>
+    <text x="77" y="34" class="branch-title" fill="#9e3226">對照：換 777</text>
+    <text x="77" y="52" class="branch-sub" fill="#9e3226">和 369 筋時</text>
+    <text x="77" y="66" class="branch-sub" fill="#9e3226">過於偏右退化</text>
+
+    <!-- Pair 77 -->
+    <g transform="translate(150, 19)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="12" y="19" class="tile-txt">7</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="38" y="19" class="tile-txt">7</text>
+    </g>
+    <text x="175" y="70" class="part-lbl">拆出雀頭</text>
+
+    <!-- Meld 234 -->
+    <g transform="translate(216, 19)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="12" y="19" class="tile-txt">2</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38" y="19" class="tile-txt">3</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64" y="19" class="tile-txt">4</text>
+    </g>
+    <text x="254" y="70" class="part-lbl">順子</text>
+
+    <!-- Meld 567 -->
+    <g transform="translate(308, 19)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="12" y="19" class="tile-txt">5</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38" y="19" class="tile-txt">6</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="64" y="19" class="tile-txt">7</text>
+    </g>
+    <text x="346" y="70" class="part-lbl">順子</text>
+
+    <!-- Highlighted 2-wait: [7]8 -->
+    <rect x="398" y="11" width="64" height="44" rx="5" fill="#fdf0ee" stroke="#c93b2b" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+    <g transform="translate(405, 19)">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#d96b27"/><text x="12" y="19" class="tile-txt">7</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#007acc"/><text x="38" y="19" class="tile-txt">8</text>
+    </g>
+    <text x="430" y="70" class="part-lbl-em" fill="#9e3226">僅剩兩面搭子</text>
+
+    <!-- Untouched 666 -->
+    <g transform="translate(486, 19)" class="muted">
+      <rect x="0"  y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="12" y="19" class="tile-txt">6</text>
+      <rect x="26" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="38" y="19" class="tile-txt">6</text>
+      <rect x="52" y="0" width="24" height="28" rx="3.5" fill="#138474"/><text x="64" y="19" class="tile-txt">6</text>
+    </g>
+    <text x="524" y="70" class="part-lbl">暗刻不動</text>
+
+    <!-- Right result -->
+    <line x1="590" y1="12" x2="590" y2="70" stroke="#e8c3be" stroke-width="1"/>
+    <text x="664" y="31" class="wait-txt" fill="#9e3226">聽 6・9（缺 3）</text>
+    <rect x="626" y="43" width="76" height="24" rx="12" fill="#f9deda"/>
+    <text x="664" y="59" class="pill-txt" fill="#9e3226">+2 面</text>
+  </g>
+</svg>
