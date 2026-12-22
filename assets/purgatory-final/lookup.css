@@ -1,0 +1,81 @@
+#purgatory-final {
+	margin: 0 0 1.75em;
+	font-variant-numeric: tabular-nums;
+}
+#purgatory-final .choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .6em 1em;
+	margin-bottom: 1em;
+}
+#purgatory-final label {
+	min-width: 0;
+	display: block;
+}
+#purgatory-final select {
+	display: block;
+	padding: .35em;
+	color: #1a1a1a;
+	background: #fff;
+	border: 1px solid #bbb;
+	max-width: 100%;
+}
+#purgatory-final input[type=number] {
+	padding: .3em;
+	width: 4.5em;
+	display: block;
+}
+#purgatory-final small {
+	display: block;
+	margin-bottom: 1em;
+}
+#purgatory-final .mj-matrix {
+	margin-bottom: 1em;
+}
+#purgatory-final .mj-matrix td {
+	text-align: right;
+}
+#purgatory-final summary {
+	color: #007acc;
+	cursor: pointer;
+	margin-bottom: .5em;
+}
+#purgatory-final .map {
+	font-size: clamp(.65rem, 2.7vw, .95rem);
+	max-width: 40em;
+	border: 0;
+	text-align: center;
+	font-weight: 700;
+	margin: 0;
+}
+#purgatory-final .map :is(td, th) {
+	padding: 0;
+	line-height: 1.75;
+	border: 1px solid white;
+	text-align: center;
+	white-space: nowrap;
+}
+#purgatory-final .map th {
+	font-size: .9em;
+	color: #555;
+	background: #f3f3f3;
+}
+#purgatory-final .map td {
+	cursor: pointer;
+	background: #ececec;
+}
+#purgatory-final .map td:is(:hover, .current) {
+	outline: 2px solid #1a1a1a;
+	outline-offset: -2px;
+}
+#purgatory-final td[data-best=P] { background: #cfe6fa; color: #144c78; }
+#purgatory-final td[data-best=S] { background: #c6eddb; color: #17583a; }
+#purgatory-final td[data-best=Z] { background: #ffe1aa; color: #703e08; }
+#purgatory-final td[data-best=K] { background: #f7cfd3; color: #88233b; }
+#purgatory-final td[data-best=PS] { background: #e2dcf7; color: #4c3685; }
+#purgatory-final [hidden] {
+	display: none;
+}
+#pf-a-auto {
+	display: block;
+}
