@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 552" width="760" height="552" role="img" aria-labelledby="title desc">
+  <title id="title">六連對補 2 與斷么九面聽的榮和效率面積圖</title>
+  <desc id="desc">兩張階梯面積圖，橫軸為和牌張 1 至 9，高度為每面的 a。六連對補 2 聽 2 至 8 共七面，默聽時和 2 是 13 番役滿、和 5 是 11 番三倍滿、其餘五面是 10 番倍滿，榮和效率 34；多 1 番後那五面升為三倍滿，榮和效率 44。斷么九面聽聽 1 至 9 共九面，默聽時 2 至 8 是 8 番倍滿、1 與 9 是 7 番跳滿，榮和效率同為 34；多 1 番後只有和 1 與和 9 升為倍滿，榮和效率 36。</desc>
+  <defs>
+    <style>
+      svg {
+        font-family: "Noto Sans CJK TC", "Source Han Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        color: #1a1a1a;
+      }
+      .title { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .subtitle { font-size: 12px; fill: #555; }
+      .legend { font-size: 12px; fill: #333; }
+      .head { font-size: 12px; font-weight: 700; fill: #333; text-anchor: middle; }
+      .panel-title { font-size: 13.5px; font-weight: 700; fill: #1a1a1a; }
+      .panel-note { font-size: 11.5px; fill: #666; }
+      .axis { font-size: 11px; fill: #666; }
+      .end { text-anchor: end; }
+      .mid { text-anchor: middle; }
+      .val { font-size: 12px; font-weight: 700; fill: #1a1a1a; font-variant-numeric: tabular-nums; }
+      .in { font-size: 11.5px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .in-dark { font-size: 11.5px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
+      .cat { font-size: 12.5px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
+      .sub { font-size: 11px; fill: #666; text-anchor: middle; font-variant-numeric: tabular-nums; }
+      .chip { font-size: 11px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .sum { font-size: 12.5px; fill: #333; text-anchor: middle; font-variant-numeric: tabular-nums; }
+      .big { font-size: 22px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
+      .pill { font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .grid { stroke: #e3e6ea; stroke-width: 1; }
+      .base { stroke: #444; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="760" height="552" fill="#ffffff"/>
+  <text x="20" y="27" class="title">榮和效率面積圖：六連對補 2 對斷么九面聽</text>
+  <text x="20" y="48" class="subtitle">每一欄是一種聽牌，高度是該面的 a（榮和收 4a），面積相加就是榮和效率；欄內標示番數</text>
+  <rect x="20" y="63" width="14" height="14" rx="3" fill="#007acc"/>
+  <text x="40" y="74" class="legend">六連對補 2（默聽）</text>
+  <rect x="168" y="63" width="14" height="14" rx="3" fill="#d96b27"/>
+  <text x="188" y="74" class="legend">斷么九面聽（默聽）</text>
+  <rect x="322" y="63" width="14" height="14" rx="3" fill="#b9dcf3"/>
+  <rect x="338" y="63" width="14" height="14" rx="3" fill="#f5d2bd"/>
+  <text x="358" y="74" class="legend">多 1 番的增量</text>
+  <rect x="93" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="117" y="108.5" class="head">和 1</text>
+  <rect x="143" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="167" y="108.5" class="head">和 2</text>
+  <rect x="193" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="217" y="108.5" class="head">和 3</text>
+  <rect x="243" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="267" y="108.5" class="head">和 4</text>
+  <rect x="293" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="317" y="108.5" class="head">和 5</text>
+  <rect x="343" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="367" y="108.5" class="head">和 6</text>
+  <rect x="393" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="417" y="108.5" class="head">和 7</text>
+  <rect x="443" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="467" y="108.5" class="head">和 8</text>
+  <rect x="493" y="92" width="48" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="517" y="108.5" class="head">和 9</text>
+  <text x="650" y="108.5" class="head">榮和效率</text>
+  <text x="20" y="144" class="panel-title">① 六連對補 2</text>
+  <text x="142" y="144" class="panel-note">2223344556677，帶 2 赤；五面卡在 10 番，離三倍滿只差 1 番</text>
+  <line x1="92" y1="269" x2="542" y2="269" class="grid"/>
+  <text x="84" y="273" class="axis end">跳滿 3</text>
+  <line x1="92" y1="248" x2="542" y2="248" class="grid"/>
+  <text x="84" y="252" class="axis end">倍滿 4</text>
+  <line x1="92" y1="206" x2="542" y2="206" class="grid"/>
+  <text x="84" y="210" class="axis end">三倍滿 6</text>
+  <line x1="92" y1="164" x2="542" y2="164" class="grid"/>
+  <text x="84" y="168" class="axis end">役滿 8</text>
+  <rect x="143" y="164" width="48" height="168" rx="0" fill="#007acc"/>
+  <text x="167" y="252" class="in">13 番</text>
+  <rect x="193" y="248" width="48" height="84" rx="0" fill="#007acc"/>
+  <text x="217" y="294" class="in">10 番</text>
+  <rect x="193" y="206" width="48" height="40" rx="0" fill="#b9dcf3"/>
+  <text x="217" y="230" class="in-dark">11 番</text>
+  <rect x="243" y="248" width="48" height="84" rx="0" fill="#007acc"/>
+  <text x="267" y="294" class="in">10 番</text>
+  <rect x="243" y="206" width="48" height="40" rx="0" fill="#b9dcf3"/>
+  <text x="267" y="230" class="in-dark">11 番</text>
+  <rect x="293" y="206" width="48" height="126" rx="0" fill="#007acc"/>
+  <text x="317" y="273" class="in">11 番</text>
+  <rect x="343" y="248" width="48" height="84" rx="0" fill="#007acc"/>
+  <text x="367" y="294" class="in">10 番</text>
+  <rect x="343" y="206" width="48" height="40" rx="0" fill="#b9dcf3"/>
+  <text x="367" y="230" class="in-dark">11 番</text>
+  <rect x="393" y="248" width="48" height="84" rx="0" fill="#007acc"/>
+  <text x="417" y="294" class="in">10 番</text>
+  <rect x="393" y="206" width="48" height="40" rx="0" fill="#b9dcf3"/>
+  <text x="417" y="230" class="in-dark">11 番</text>
+  <rect x="443" y="248" width="48" height="84" rx="0" fill="#007acc"/>
+  <text x="467" y="294" class="in">10 番</text>
+  <rect x="443" y="206" width="48" height="40" rx="0" fill="#b9dcf3"/>
+  <text x="467" y="230" class="in-dark">11 番</text>
+  <line x1="92" y1="332" x2="542" y2="332" class="base"/>
+  <text x="650" y="222" class="big">34 → 44</text>
+  <text x="650" y="246" class="sum">默聽 8＋6＋4×5＝34</text>
+  <text x="650" y="264" class="sum">多 1 番 8＋6×6＝44</text>
+  <rect x="572" y="276" width="156" height="24" rx="12" fill="#e6f3fb"/>
+  <text x="650" y="292.5" class="pill" fill="#0066ad">五面一起升三倍滿</text>
+  <line x1="20" y1="352" x2="740" y2="352" class="grid"/>
+  <text x="20" y="384" class="panel-title">② 斷么九面聽</text>
+  <text x="128.5" y="384" class="panel-note">2345678 444 666，帶 1 赤；七面卡在 8 番，要多 3 番才升級</text>
+  <line x1="92" y1="467" x2="542" y2="467" class="grid"/>
+  <text x="84" y="471" class="axis end">跳滿 3</text>
+  <line x1="92" y1="446" x2="542" y2="446" class="grid"/>
+  <text x="84" y="450" class="axis end">倍滿 4</text>
+  <line x1="92" y1="404" x2="542" y2="404" class="grid"/>
+  <text x="84" y="408" class="axis end">三倍滿 6</text>
+  <rect x="143" y="446" width="48" height="84" rx="0" fill="#d96b27"/>
+  <text x="167" y="492" class="in">8 番</text>
+  <rect x="193" y="446" width="48" height="84" rx="0" fill="#d96b27"/>
+  <text x="217" y="492" class="in">8 番</text>
+  <rect x="243" y="446" width="48" height="84" rx="0" fill="#d96b27"/>
+  <text x="267" y="492" class="in">8 番</text>
+  <rect x="293" y="446" width="48" height="84" rx="0" fill="#d96b27"/>
+  <text x="317" y="492" class="in">8 番</text>
+  <rect x="343" y="446" width="48" height="84" rx="0" fill="#d96b27"/>
+  <text x="367" y="492" class="in">8 番</text>
+  <rect x="393" y="446" width="48" height="84" rx="0" fill="#d96b27"/>
+  <text x="417" y="492" class="in">8 番</text>
+  <rect x="443" y="446" width="48" height="84" rx="0" fill="#d96b27"/>
+  <text x="467" y="492" class="in">8 番</text>
+  <rect x="93" y="467" width="48" height="63" rx="0" fill="#d96b27"/>
+  <text x="117" y="502.5" class="in">7 番</text>
+  <rect x="93" y="446" width="48" height="19" rx="0" fill="#f5d2bd"/>
+  <text x="117" y="459.5" class="in-dark">8 番</text>
+  <rect x="493" y="467" width="48" height="63" rx="0" fill="#d96b27"/>
+  <text x="517" y="502.5" class="in">7 番</text>
+  <rect x="493" y="446" width="48" height="19" rx="0" fill="#f5d2bd"/>
+  <text x="517" y="459.5" class="in-dark">8 番</text>
+  <line x1="92" y1="530" x2="542" y2="530" class="base"/>
+  <text x="650" y="441" class="big">34 → 36</text>
+  <text x="650" y="465" class="sum">默聽 4×7＋3×2＝34</text>
+  <text x="650" y="483" class="sum">多 1 番 4×9＝36</text>
+  <rect x="572" y="495" width="156" height="24" rx="12" fill="#fdf0e6"/>
+  <text x="650" y="511.5" class="pill" fill="#b84e14">只有和 1、和 9 升級</text>
+</svg>

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 496" width="760" height="496" role="img" aria-labelledby="title desc">
+  <title id="title">六連對補哪一張的榮和效率</title>
+  <desc id="desc">長條圖，橫軸為補進六連對 223344556677 的第 13 張牌。默聽與多 1 番的榮和效率依序為：補 1 是 14 與 18，補 2 是 34 與 44，補 3 是 18 與 26，補 4 是 26 與 32，補 5 是 28 與 32，補 6 是 18 與 26，補 7 是 34 與 42，補 8 是 18 與 20，補 9 是 6 與 6。補在端點 2 或 7 是七面聽，補在中間 4 或 5 是五面，補在 3 或 6 是四面，補在外側最多三面。</desc>
+  <defs>
+    <style>
+      svg {
+        font-family: "Noto Sans CJK TC", "Source Han Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        color: #1a1a1a;
+      }
+      .title { font-size: 17px; font-weight: 700; fill: #1a1a1a; }
+      .subtitle { font-size: 12px; fill: #555; }
+      .legend { font-size: 12px; fill: #333; }
+      .head { font-size: 12px; font-weight: 700; fill: #333; text-anchor: middle; }
+      .panel-title { font-size: 13.5px; font-weight: 700; fill: #1a1a1a; }
+      .panel-note { font-size: 11.5px; fill: #666; }
+      .axis { font-size: 11px; fill: #666; }
+      .end { text-anchor: end; }
+      .mid { text-anchor: middle; }
+      .val { font-size: 12px; font-weight: 700; fill: #1a1a1a; font-variant-numeric: tabular-nums; }
+      .in { font-size: 11.5px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .in-dark { font-size: 11.5px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
+      .cat { font-size: 12.5px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
+      .sub { font-size: 11px; fill: #666; text-anchor: middle; font-variant-numeric: tabular-nums; }
+      .chip { font-size: 11px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .sum { font-size: 12.5px; fill: #333; text-anchor: middle; font-variant-numeric: tabular-nums; }
+      .big { font-size: 22px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
+      .pill { font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .grid { stroke: #e3e6ea; stroke-width: 1; }
+      .base { stroke: #444; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="760" height="496" fill="#ffffff"/>
+  <text x="20" y="27" class="title">六連對補哪一張：端點七面聽，往內往外都變差</text>
+  <text x="20" y="48" class="subtitle">橫軸是補進的第 13 張；長條是榮和效率（各聽牌的 a 相加），手牌皆帶 2 張赤五</text>
+  <rect x="20" y="63" width="14" height="14" rx="3" fill="#007acc"/>
+  <text x="40" y="74" class="legend">默聽榮和效率</text>
+  <rect x="132" y="63" width="14" height="14" rx="3" fill="#d96b27"/>
+  <text x="152" y="74" class="legend">多 1 番的增量（立直、自摸等）</text>
+  <rect x="372" y="63" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="412" y="74" class="legend">六連對本體</text>
+  <rect x="492" y="63" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="532" y="74" class="legend">補進的第 13 張（每欄擇一）</text>
+  <rect x="71" y="92" width="70" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="106" y="108.5" class="head">外側</text>
+  <rect x="143" y="92" width="70" height="24" rx="4" fill="#e6f3fb"/>
+  <text x="178" y="108.5" class="head">端點</text>
+  <rect x="215" y="92" width="70" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="250" y="108.5" class="head">第 2 對</text>
+  <rect x="287" y="92" width="142" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="358" y="108.5" class="head">中間</text>
+  <rect x="431" y="92" width="70" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="466" y="108.5" class="head">第 5 對</text>
+  <rect x="503" y="92" width="70" height="24" rx="4" fill="#e6f3fb"/>
+  <text x="538" y="108.5" class="head">端點</text>
+  <rect x="575" y="92" width="142" height="24" rx="4" fill="#f7f8fa"/>
+  <text x="646" y="108.5" class="head">外側</text>
+  <text x="62" y="344" class="axis end">0</text>
+  <line x1="70" y1="295" x2="718" y2="295" class="grid"/>
+  <text x="62" y="299" class="axis end">10</text>
+  <line x1="70" y1="250" x2="718" y2="250" class="grid"/>
+  <text x="62" y="254" class="axis end">20</text>
+  <line x1="70" y1="205" x2="718" y2="205" class="grid"/>
+  <text x="62" y="209" class="axis end">30</text>
+  <line x1="70" y1="160" x2="718" y2="160" class="grid"/>
+  <text x="62" y="164" class="axis end">40</text>
+  <rect x="94" y="277" width="24" height="63" rx="0" fill="#007acc"/>
+  <path d="M94,275 V263 Q94,259 98,259 H114 Q118,259 118,263 V275 Z" fill="#d96b27"/>
+  <text x="106" y="312.5" class="in">14</text>
+  <text x="106" y="252" class="val mid">18</text>
+  <text x="106" y="360" class="cat">補 1</text>
+  <text x="106" y="377" class="sub">3 面</text>
+  <text x="106" y="392" class="sub">聽 147</text>
+  <rect x="89" y="442" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="106" y="453.5" class="chip">1</text>
+  <rect x="166" y="187" width="24" height="153" rx="0" fill="#007acc"/>
+  <path d="M166,185 V146 Q166,142 170,142 H186 Q190,142 190,146 V185 Z" fill="#d96b27"/>
+  <text x="178" y="267.5" class="in">34</text>
+  <text x="178" y="135" class="val mid">44</text>
+  <text x="178" y="360" class="cat">補 2</text>
+  <text x="178" y="377" class="sub">7 面</text>
+  <text x="178" y="392" class="sub">聽 2345678</text>
+  <rect x="161" y="406" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="178" y="417.5" class="chip">2</text>
+  <rect x="161" y="424" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="178" y="435.5" class="chip">2</text>
+  <rect x="161" y="442" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="178" y="453.5" class="chip">2</text>
+  <rect x="238" y="259" width="24" height="81" rx="0" fill="#007acc"/>
+  <path d="M238,257 V227 Q238,223 242,223 H258 Q262,223 262,227 V257 Z" fill="#d96b27"/>
+  <text x="250" y="303.5" class="in">18</text>
+  <text x="250" y="216" class="val mid">26</text>
+  <text x="250" y="360" class="cat">補 3</text>
+  <text x="250" y="377" class="sub">4 面</text>
+  <text x="250" y="392" class="sub">聽 2347</text>
+  <rect x="233" y="406" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="250" y="417.5" class="chip">3</text>
+  <rect x="233" y="424" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="250" y="435.5" class="chip">3</text>
+  <rect x="233" y="442" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="250" y="453.5" class="chip">3</text>
+  <rect x="310" y="223" width="24" height="117" rx="0" fill="#007acc"/>
+  <path d="M310,221 V200 Q310,196 314,196 H330 Q334,196 334,200 V221 Z" fill="#d96b27"/>
+  <text x="322" y="285.5" class="in">26</text>
+  <text x="322" y="189" class="val mid">32</text>
+  <text x="322" y="360" class="cat">補 4</text>
+  <text x="322" y="377" class="sub">5 面</text>
+  <text x="322" y="392" class="sub">聽 12347</text>
+  <rect x="305" y="406" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="322" y="417.5" class="chip">4</text>
+  <rect x="305" y="424" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="322" y="435.5" class="chip">4</text>
+  <rect x="305" y="442" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="322" y="453.5" class="chip">4</text>
+  <rect x="382" y="214" width="24" height="126" rx="0" fill="#007acc"/>
+  <path d="M382,212 V200 Q382,196 386,196 H402 Q406,196 406,200 V212 Z" fill="#d96b27"/>
+  <text x="394" y="281" class="in">28</text>
+  <text x="394" y="189" class="val mid">32</text>
+  <text x="394" y="360" class="cat">補 5</text>
+  <text x="394" y="377" class="sub">5 面</text>
+  <text x="394" y="392" class="sub">聽 25678</text>
+  <rect x="377" y="406" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="394" y="417.5" class="chip">5</text>
+  <rect x="377" y="424" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="394" y="435.5" class="chip">5</text>
+  <rect x="377" y="442" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="394" y="453.5" class="chip">5</text>
+  <rect x="454" y="259" width="24" height="81" rx="0" fill="#007acc"/>
+  <path d="M454,257 V227 Q454,223 458,223 H474 Q478,223 478,227 V257 Z" fill="#d96b27"/>
+  <text x="466" y="303.5" class="in">18</text>
+  <text x="466" y="216" class="val mid">26</text>
+  <text x="466" y="360" class="cat">補 6</text>
+  <text x="466" y="377" class="sub">4 面</text>
+  <text x="466" y="392" class="sub">聽 2567</text>
+  <rect x="449" y="406" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="466" y="417.5" class="chip">6</text>
+  <rect x="449" y="424" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="466" y="435.5" class="chip">6</text>
+  <rect x="449" y="442" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="466" y="453.5" class="chip">6</text>
+  <rect x="526" y="187" width="24" height="153" rx="0" fill="#007acc"/>
+  <path d="M526,185 V155 Q526,151 530,151 H546 Q550,151 550,155 V185 Z" fill="#d96b27"/>
+  <text x="538" y="267.5" class="in">34</text>
+  <text x="538" y="144" class="val mid">42</text>
+  <text x="538" y="360" class="cat">補 7</text>
+  <text x="538" y="377" class="sub">7 面</text>
+  <text x="538" y="392" class="sub">聽 1234567</text>
+  <rect x="521" y="406" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="538" y="417.5" class="chip">7</text>
+  <rect x="521" y="424" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="538" y="435.5" class="chip">7</text>
+  <rect x="521" y="442" width="34" height="15" rx="3" fill="#007acc"/>
+  <text x="538" y="453.5" class="chip">7</text>
+  <rect x="598" y="259" width="24" height="81" rx="0" fill="#007acc"/>
+  <path d="M598,257 V254 Q598,250 602,250 H618 Q622,250 622,254 V257 Z" fill="#d96b27"/>
+  <text x="610" y="303.5" class="in">18</text>
+  <text x="610" y="243" class="val mid">20</text>
+  <text x="610" y="360" class="cat">補 8</text>
+  <text x="610" y="377" class="sub">3 面</text>
+  <text x="610" y="392" class="sub">聽 258</text>
+  <rect x="593" y="442" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="610" y="453.5" class="chip">8</text>
+  <path d="M670,340 V317 Q670,313 674,313 H690 Q694,313 694,317 V340 Z" fill="#007acc"/>
+  <text x="682" y="330.5" class="in">6</text>
+  <text x="682" y="306" class="val mid">6</text>
+  <text x="682" y="360" class="cat">補 9</text>
+  <text x="682" y="377" class="sub">1 面</text>
+  <text x="682" y="392" class="sub">聽 9</text>
+  <rect x="665" y="442" width="34" height="15" rx="3" fill="#d96b27"/>
+  <text x="682" y="453.5" class="chip">9</text>
+  <line x1="70" y1="340" x2="718" y2="340" class="base"/>
+  <line x1="70" y1="461" x2="718" y2="461" class="grid"/>
+  <text x="70" y="481" class="panel-note">補在 2 至 7 會把那一對湊成暗刻，補在 1、8、9 只是孤張。補 5 改帶 3 張赤五時，默聽 32、多 1 番 36。</text>
+</svg>

@@ -150,10 +150,17 @@ def midgame(job):
                 full[i, d] += q * (1 - hit)
         tenpai.append(fixed + sum(q for (i, _), q in full.items() if info[i][0][1]))
 
+    return dict(job=job, income=income, tenpai=tenpai, turn=when / fixed, waits=waits / fixed,
+                furiten=stuck / fixed, riichi=declared / fixed)
+
+
+def report(result):
+    locked, aka, furiten, riichi = result["job"]
+    tenpai = result["tenpai"]
     return (f"{locked} aka={aka} furiten={'on' if furiten else 'off':3} riichi={riichi:7}  "
-            f"income {income:5.1f}  tenpai by turn 5/10 {tenpai[4]:.0%}/{tenpai[9]:.0%}  "
-            f"fixed on turn {when / fixed:.1f} with {waits / fixed:.2f} waits  "
-            f"furiten {stuck / fixed:.0%}  riichi {declared / fixed:.0%}")
+            f"income {result['income']:5.1f}  tenpai by turn 5/10 {tenpai[4]:.0%}/{tenpai[9]:.0%}  "
+            f"fixed on turn {result['turn']:.1f} with {result['waits']:.2f} waits  "
+            f"furiten {result['furiten']:.0%}  riichi {result['riichi']:.0%}")
 
 
 if __name__ == "__main__":
@@ -161,5 +168,5 @@ if __name__ == "__main__":
             for hand, aka in [("3344556677", 2), ("3344556677", 1), ("2223456777", 1)]
             for furiten, riichi in [(False, "never"), (True, "never"), (True, "best"), (True, "at once")]]
     with Pool() as pool:
-        for line in pool.imap(midgame, jobs):
-            print(line, flush=True)
+        for result in pool.imap(midgame, jobs):
+            print(report(result), flush=True)
