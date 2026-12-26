@@ -38,22 +38,21 @@ tags: 日本麻將 麻雀一番街 煉獄逃殺
 </select></label>
 </div>
 <div id="pf-weights">
-<div>兩家共用活人牌型權重</div>
 <div class="choices">
-<label>筒四喜<input id="pf-P" type="number" value="5" min="0" step="any"></label>
-<label>索四喜<input id="pf-S" type="number" value="5" min="0" step="any"></label>
-<label>字四喜<input id="pf-Z" type="number" value="60" min="0" step="any"></label>
-<label>國士<input id="pf-K" type="number" value="30" min="0" step="any"></label>
+<label id="pf-k1-label">對手甲：四喜 ↔ 國士<input id="pf-k1" type="range" value="30"><span class="mix" id="pf-mix1"></span></label>
+<label id="pf-k2-label">對手乙：四喜 ↔ 國士<input id="pf-k2" type="range" value="30"><span class="mix" id="pf-mix2"></span></label>
+<label>四喜之中：數牌 ↔ 字牌<input id="pf-z" type="range" value="85"></label>
+<label>數牌之中：筒子 ↔ 索子<input id="pf-s" type="range" value="50"></label>
 </div>
-<small>權重填入相對次數即可，不必湊滿 100，選擇自訂比例的對手會各自獨立抽樣。</small>
+<small>國士比例逐家設定，後兩條由自訂比例的對手共用，兩家各自獨立抽樣。</small>
 </div>
 <div class="choices">
-<label>自家<select id="pf-me"></select></label>
-<label>對手甲<select id="pf-a"></select><span id="pf-a-auto"></span></label>
-<div><span id="pf-b-title"></span><br><span id="pf-b-points"></span></div>
+<label>自家 <output id="pf-me-out"></output><input id="pf-me" type="range" min="5" step="5"></label>
+<label>對手甲 <output id="pf-a-out"></output><input id="pf-a" type="range" min="5" max="90" step="5"></label>
+<div><span id="pf-b-title"></span> <span id="pf-b-points"></span></div>
+<label id="pf-equal-label"><input type="checkbox" id="pf-equal"> 三家均分</label>
 </div>
 <label id="pf-end-label"><input type="checkbox" id="pf-end"> 改採續打假設（兩活人先後被死靈擊飛也從缺）</label>
-<p id="pf-zero" role="alert" hidden>牌組權重不能全部為零。</p>
 <div id="pf-table" class="mj-scroll" aria-live="polite">
 <table class="mj-matrix">
 <caption>各配點奪冠率一覽</caption>
@@ -67,7 +66,7 @@ tags: 日本麻將 麻雀一番街 煉獄逃殺
 </div>
 <details id="pf-map-area" open>
 <summary>各種點數下該選什麼牌</summary>
-<small>三活人時以萬點為單位，左軸是自己、上軸是對手甲，對手乙拿餘數，均分請從選單選。格子標記最佳牌組，點格看詳細數字，筒索接近且居冠時合標「數」，其他不分高下的組合標「≈」。</small>
+<small>三活人時以萬點為單位，左軸是自己、上軸是對手甲，對手乙拿餘數，均分請勾選上方的三家均分。格子標記最佳牌組，點格看詳細數字，筒索接近且居冠時合標「數」，其他不分高下的組合標「≈」。</small>
 <table class="map" id="pf-map" aria-label="各種點數下該選什麼牌"></table>
 </details>
 </div>

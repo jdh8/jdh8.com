@@ -11,7 +11,9 @@ const me = field("me");
 const a = field("a");
 const map = field("map");
 const results = field("results");
+const even = field("equal");
 const equal = "100/3";
+const symbols = {P: "筒", S: "索", Z: "字", K: "國", PS: "數"};
 
 async function load(file) {
     const response = await fetch(new URL(file, import.meta.url));
@@ -25,41 +27,35 @@ async function load(file) {
     return data;
 }
 
-// A selected hand, a uniform set of hands, or the reader's relative weights.
-function distribution(selection) {
+// A selected hand, a uniform set of hands, or the reader's nested splits:
+// kokushi against the rest, then honours against suits, then pin against sou.
+function distribution(selection, k) {
     if (selection !== "custom")
         return Array.from(selection, h => [h, 1 / selection.length]);
-    const weights = Array.from(hands, h => Math.max(0, Number(field(h).value)));
-    const sum = weights.reduce((x, y) => x + y);
-    if (!sum) return [];
-    return weights.map((x, i) => [hands[i], x / sum]).filter(([, w]) => w);
+    const share = id => field(id).value / 100;
+    const rest = 1 - share(k), suits = rest * (1 - share("z"));
+    return [["P", suits * (1 - share("s"))], ["S", suits * share("s")],
+        ["Z", rest * share("z")], ["K", share(k)]].filter(([, w]) => w);
 }
 
-function fillPoints(select, limit, value) {
-    select.replaceChildren();
-    if (limit === equal) {
-        select.add(new Option("均分", equal));
-    } else {
-        if (select === me && mode.value === "3") select.add(new Option("均分", equal));
-        for (let n = 5; n <= limit; n += 5) select.add(new Option(n + " 萬", n));
-    }
-    select.value = value === equal ? equal : Math.min(value, limit);
-}
-
-function fillOther(value) {
-    if (mode.value === "2") return;
-    const limit = me.value === equal ? equal : 95 - Number(me.value);
-    fillPoints(a, limit, limit === equal ? equal : value || Math.ceil(limit / 10) * 5);
+function showMix(id, mix) {
+    field(id).replaceChildren(...mix.map(([hand, weight]) => {
+        const chip = document.createElement("span");
+        chip.dataset.best = hand;
+        chip.textContent = symbols[hand] + " " + Math.round(weight * 100) + "%";
+        return chip;
+    }));
 }
 
 function switchMode() {
     const two = mode.value === "2";
     field("end-label").hidden = field("ghost-label").hidden = !two;
-    field("b-label").hidden = field("map-area").hidden = a.hidden = two;
-    field("a-auto").hidden = !two;
+    field("b-label").hidden = field("map-area").hidden = a.hidden = field("equal-label").hidden = two;
+    if (two) even.checked = false;
     field("b-title").textContent = two ? "死靈" : "對手乙";
-    fillPoints(me, two ? 85 : 90, two ? 45 : 40);
-    fillOther(40);
+    me.max = two ? 85 : 90;
+    me.value = two ? 45 : 40;
+    a.value = 40;
 }
 
 // The same ordered table also gives A's chance after exchanging A and me.
@@ -88,7 +84,6 @@ function leaders(rows) {
 }
 
 function drawMap(evaluate) {
-    const symbols = {P: "筒", S: "索", Z: "字", K: "國", PS: "數"};
     map.replaceChildren();
     function header(row, text) {
         const th = document.createElement("th");
@@ -109,8 +104,9 @@ function drawMap(evaluate) {
             td.title = [i, j, 100 - i - j].join("／") + " 萬 · " +
                 Array.from(best, h => names[h]).join("、");
             td.addEventListener("click", () => {
+                even.checked = false;
                 me.value = i;
-                fillOther(j);
+                a.value = j;
                 render(false);
             });
         }
@@ -123,20 +119,23 @@ function render(redraw = true) {
     const x = field("first").value;
     const y = field(two ? "ghost" : "second").value;
     const toEnd = two && field("end").checked;
-    const selected = two ? 90 - me.value : a.value;
-    field("a-auto").textContent = selected + " 萬";
-    field("b-points").textContent = me.value === equal ? "均分" : (100 - me.value - selected) + " 萬";
+    const mine = even.checked ? equal : me.value;
+    const theirs = even.checked ? equal : two ? 90 - mine : a.value;
+    const wan = n => even.checked ? "均分" : n + " 萬";
+    me.disabled = a.disabled = even.checked;
+    field("me-out").textContent = wan(mine);
+    field("a-out").textContent = wan(theirs);
+    field("b-points").textContent = wan(100 - mine - theirs);
     field("last").textContent = two ? (toEnd ? "冠軍從缺" : "同時擊飛") : "對手乙";
+    field("k1-label").hidden = x !== "custom";
+    field("k2-label").hidden = y !== "custom";
     field("weights").hidden = x !== "custom" && y !== "custom";
-    const first = distribution(x), second = distribution(y);
-    const invalid = !first.length || !second.length;
-    field("zero").hidden = !invalid;
-    field("table").hidden = invalid;
-    field("map-area").hidden = two || invalid;
-    if (invalid) return;
+    const first = distribution(x, "k1"), second = distribution(y, "k2");
+    showMix("mix1", first);
+    showMix("mix2", second);
     const data = toEnd ? extended : standard;
     const evaluate = (mine, theirs) => odds(data, first, second, mine, theirs);
-    const rows = evaluate(me.value, selected);
+    const rows = evaluate(mine, theirs);
     const best = leaders(rows);
     for (const [i, rates] of rows.entries()) {
         const cells = results.rows[i].cells;
@@ -150,7 +149,7 @@ function render(redraw = true) {
     if (two) return;
     if (redraw) drawMap(evaluate);
     map.querySelector(".current")?.classList.remove("current");
-    if (me.value !== equal) map.rows[me.value / 5].cells[a.value / 5].classList.add("current");
+    if (!even.checked) map.rows[mine / 5].cells[theirs / 5].classList.add("current");
 }
 
 try {
@@ -167,8 +166,10 @@ try {
     render();
     root.addEventListener("input", ({target}) => {
         if (target === mode) switchMode();
-        if (target === me) fillOther(a.value === equal ? null : a.value);
-        render(target !== me && target !== a);
+        // Fixed scales: whichever slider moves pushes the other back under the total.
+        if (target === me) a.value = Math.min(a.value, 95 - me.value);
+        if (target === a) me.value = Math.min(me.value, 95 - a.value);
+        render(![me, a, even].includes(target));
     });
     root.hidden = false;
 } catch (error) {

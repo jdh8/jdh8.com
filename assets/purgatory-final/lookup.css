@@ -20,10 +20,21 @@
 	border: 1px solid #bbb;
 	max-width: 100%;
 }
-#purgatory-final input[type=number] {
-	padding: .3em;
-	width: 4.5em;
+#purgatory-final input[type=range] {
 	display: block;
+	width: 13em;
+	max-width: 100%;
+}
+#pf-weights .choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr));
+}
+#purgatory-final .mix {
+	display: block;
+}
+#purgatory-final .mix span {
+	padding: 0 .4em;
+	margin-right: .3em;
 }
 #purgatory-final small {
 	display: block;
@@ -68,14 +79,11 @@
 	outline: 2px solid #1a1a1a;
 	outline-offset: -2px;
 }
-#purgatory-final td[data-best=P] { background: #cfe6fa; color: #144c78; }
-#purgatory-final td[data-best=S] { background: #c6eddb; color: #17583a; }
-#purgatory-final td[data-best=Z] { background: #ffe1aa; color: #703e08; }
-#purgatory-final td[data-best=K] { background: #f7cfd3; color: #88233b; }
-#purgatory-final td[data-best=PS] { background: #e2dcf7; color: #4c3685; }
+#purgatory-final :is(td, span)[data-best=P] { background: #cfe6fa; color: #144c78; }
+#purgatory-final :is(td, span)[data-best=S] { background: #c6eddb; color: #17583a; }
+#purgatory-final :is(td, span)[data-best=Z] { background: #ffe1aa; color: #703e08; }
+#purgatory-final :is(td, span)[data-best=K] { background: #f7cfd3; color: #88233b; }
+#purgatory-final :is(td, span)[data-best=PS] { background: #e2dcf7; color: #4c3685; }
 #purgatory-final [hidden] {
 	display: none;
-}
-#pf-a-auto {
-	display: block;
 }
