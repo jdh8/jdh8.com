@@ -46,6 +46,11 @@ tags: 日本麻將 麻雀一番街 煉獄逃殺
 </div>
 <small>國士比例逐家設定，後兩條由自訂比例的對手共用，兩家各自獨立抽樣。</small>
 </div>
+<div id="pf-map-area">
+<strong>各種點數下該選什麼牌</strong>
+<small>三活人時以萬點為單位，左軸是自己、上軸是對手甲，對手乙拿餘數，均分請勾選下方的三家均分。格子標記最佳牌組，點格看下方的詳細勝率，筒索接近且居冠時合標「數」，其他不分高下的組合標「≈」。</small>
+<table class="map" id="pf-map" aria-label="各種點數下該選什麼牌"></table>
+</div>
 <div class="choices">
 <label>自家 <output id="pf-me-out"></output><input id="pf-me" type="range" min="5" step="5"></label>
 <label>對手甲 <output id="pf-a-out"></output><input id="pf-a" type="range" min="5" max="90" step="5"></label>
@@ -64,11 +69,6 @@ tags: 日本麻將 麻雀一番街 煉獄逃殺
 </tbody>
 </table>
 </div>
-<details id="pf-map-area" open>
-<summary>各種點數下該選什麼牌</summary>
-<small>三活人時以萬點為單位，左軸是自己、上軸是對手甲，對手乙拿餘數，均分請勾選上方的三家均分。格子標記最佳牌組，點格看詳細數字，筒索接近且居冠時合標「數」，其他不分高下的組合標「≈」。</small>
-<table class="map" id="pf-map" aria-label="各種點數下該選什麼牌"></table>
-</details>
 </div>
 <p id="pf-error" hidden>圖表資料載入失敗，請改由文末下載 CSV 檔查閱。</p>
 <noscript>請改由文末下載 CSV 檔查閱。</noscript>

@@ -46,18 +46,13 @@
 #purgatory-final .mj-matrix td {
 	text-align: right;
 }
-#purgatory-final summary {
-	color: #007acc;
-	cursor: pointer;
-	margin-bottom: .5em;
-}
 #purgatory-final .map {
 	font-size: clamp(.65rem, 2.7vw, .95rem);
 	max-width: 40em;
 	border: 0;
 	text-align: center;
 	font-weight: 700;
-	margin: 0;
+	margin: 0 0 1em;
 }
 #purgatory-final .map :is(td, th) {
 	padding: 0;
