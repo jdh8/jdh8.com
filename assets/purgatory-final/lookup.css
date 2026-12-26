@@ -25,6 +25,14 @@
 	width: 13em;
 	max-width: 100%;
 }
+#purgatory-final input[type=number] {
+	display: block;
+	width: 7em;
+	padding: .35em;
+}
+#purgatory-final button {
+	align-self: end;
+}
 #pf-weights .choices {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr));

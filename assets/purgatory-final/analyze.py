@@ -52,7 +52,7 @@ def threshold(data, suited):
 
 
 def verify(data, extended):
-    assert len(data) == 172 * 16 + 17 * 40 and len(extended) == 17 * 40
+    assert len(data) == 172 * 16 + 190 * 40 and len(extended) == 190 * 40
     vacancies = []
     for (n, points, x, y), rates in data.items():
         me, a, b = points
